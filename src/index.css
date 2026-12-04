@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Playfair Display", "Noto Sans SC", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian-950: #08080A;
+  --color-obsidian-900: #0D0E12;
+  --color-obsidian-850: #121318;
+  --color-obsidian-800: #171920;
+  --color-obsidian-700: #22252F;
+
+  --color-champagne-300: #EFE0BE;
+  --color-champagne-400: #E2C68D;
+  --color-champagne-500: #D4AF6A;
+  --color-champagne-600: #B38D48;
+  --color-champagne-700: #8A6A30;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #08080A;
+    color: #F4EFE6;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Tabular numerals for all financial metrics and tables */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle champagne gold scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0E12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 106, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 106, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #08080A !important;
+    color: #F4EFE6 !important;
+  }
+}
